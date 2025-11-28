@@ -23,6 +23,7 @@ export interface Card {
   is_anonymous: boolean
   votes: number
   created_at: string
+  parent_id: string | null
 }
 
 export interface Participant {
@@ -33,6 +34,7 @@ export interface Participant {
   is_moderator: boolean
   joined_at: string
   mood: string | null
+  avatar: string | null
 }
 
 export interface ActionItem {
@@ -69,3 +71,8 @@ export const TEMPLATES: Record<Template, { name: string; columns: string[] }> = 
     columns: ['🌟 Highlight', '⚡ Improve', '🎯 Action']
   }
 }
+
+export const AVATARS = [
+  '🐶', '🐱', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', 
+  '🐸', '🐵', '🐔', '🐧', '🦄', '🐝', '🤖', '👻', '👽', '🤡'
+]
