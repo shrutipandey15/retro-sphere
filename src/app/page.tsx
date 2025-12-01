@@ -4,8 +4,10 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { nanoid } from "nanoid";
 import { supabase } from "@/lib/supabase";
-import { TEMPLATES, Template, AVATARS } from "@/types";
+import { TEMPLATES, Template, AVATAR_IDS } from "@/types";
 import { User } from "@supabase/supabase-js";
+import UserAvatar from "@/components/UserAvatars";
+import { Zap, Target } from "lucide-react";
 
 export default function Home() {
   const router = useRouter();
@@ -16,15 +18,24 @@ export default function Home() {
   const [template, setTemplate] = useState<Template>("went-well-didnt");
   const [displayName, setDisplayName] = useState("");
   const [isQuickMode, setIsQuickMode] = useState(false);
-  const [selectedAvatar, setSelectedAvatar] = useState(AVATARS[0]);
+  
+  const [selectedAvatar, setSelectedAvatar] = useState(AVATAR_IDS[0]);
 
-  // Check for logged-in user on mount
   useEffect(() => {
     const checkUser = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       setUser(user);
+      
       if (user?.user_metadata?.full_name) {
         setDisplayName(user.user_metadata.full_name);
+      } else {
+        const savedName = localStorage.getItem("displayName");
+        const savedAvatar = localStorage.getItem("userAvatar");
+        if (savedName) setDisplayName(savedName);
+        
+        if (savedAvatar && AVATAR_IDS.includes(savedAvatar)) {
+          setSelectedAvatar(savedAvatar);
+        }
       }
     };
     checkUser();
@@ -32,57 +43,67 @@ export default function Home() {
 
   const createRoom = async () => {
     if (!roomName.trim() || !displayName.trim()) return;
-
     setIsCreating(true);
-    const roomId = nanoid(10);
-    const oderId = user ? user.id : nanoid(8); // Use Auth ID if logged in
 
-    // Store credentials for anonymous users or cache for logged in ones
-    localStorage.setItem("oderId", oderId);
-    localStorage.setItem("displayName", displayName);
-    localStorage.setItem("userAvatar", selectedAvatar);
+    try {
+      let currentUserId = user?.id;
 
-    const { error } = await supabase.from("rooms").insert({
-      id: roomId,
-      name: roomName,
-      template: isQuickMode ? "quick" : template,
-      phase: "writing",
-      moderator_id: oderId,
-      owner_id: user?.id || null, // Link to real user if logged in
-      is_quick_mode: isQuickMode,
-      timer_seconds: isQuickMode ? 300 : null,
-      timer_started_at: isQuickMode ? new Date().toISOString() : null,
-    });
+      if (!currentUserId) {
+        const { data: authData, error: authError } = await supabase.auth.signInAnonymously();
+        if (authError) throw authError;
+        currentUserId = authData.user?.id;
+      }
 
-    if (error) {
+      if (!currentUserId) throw new Error("Authentication failed");
+
+      localStorage.setItem("displayName", displayName);
+      localStorage.setItem("userAvatar", selectedAvatar);
+
+      const roomId = nanoid(10);
+
+      const { error: roomError } = await supabase.from("rooms").insert({
+        id: roomId,
+        name: roomName,
+        template: isQuickMode ? "quick" : template,
+        phase: "writing",
+        moderator_id: currentUserId,
+        owner_id: user?.id || null,
+        is_quick_mode: isQuickMode,
+        timer_seconds: isQuickMode ? 300 : null,
+        timer_started_at: isQuickMode ? new Date().toISOString() : null,
+      });
+
+      if (roomError) throw roomError;
+
+      const { error: participantError } = await supabase.from("participants").insert({
+        room_id: roomId,
+        user_id: currentUserId,
+        display_name: displayName,
+        is_moderator: true,
+        avatar: selectedAvatar,
+      });
+
+      if (participantError) throw participantError;
+
+      router.push(`/room/${roomId}`);
+    } catch (error) {
       console.error("Error creating room:", error);
+      alert("Failed to create room. Please try again.");
+    } finally {
       setIsCreating(false);
-      return;
     }
-
-    await supabase.from("participants").insert({
-      room_id: roomId,
-      user_id: oderId,
-      display_name: displayName,
-      is_moderator: true,
-      avatar: selectedAvatar,
-    });
-
-    router.push(`/room/${roomId}`);
   };
 
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-8 relative overflow-hidden">
-      {/* Background grid */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px]" />
       <div className="absolute top-1/4 -left-32 w-96 h-96 bg-purple-500/20 rounded-full blur-[128px]" />
       <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-emerald-500/20 rounded-full blur-[128px]" />
 
-      {/* Top Right Login/Dashboard */}
       <div className="absolute top-6 right-6 z-20">
         {user ? (
           <div className="flex items-center gap-4">
-            <span className="text-sm text-white/60">Hi, {user.email}</span>
+            <span className="text-sm text-white/60">Hi, {user.email || 'User'}</span>
             <button
               onClick={() => router.push('/dashboard')}
               className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm transition-colors"
@@ -102,7 +123,7 @@ export default function Home() {
 
       <div className="relative z-10 text-center max-w-2xl">
         <div className="mb-8 inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/5">
-          <span className="text-2xl">🎯</span>
+          <Target className="text-purple-400" size={24} />
           <span className="font-mono text-sm tracking-wider text-white/60">RETRO SPHERE</span>
         </div>
 
@@ -157,14 +178,14 @@ export default function Home() {
 
               <div>
                 <label className="block text-sm text-white/60 mb-2">Choose Avatar</label>
-                <div className="grid grid-cols-5 gap-2 p-2 bg-white/5 rounded-xl border border-white/10 max-h-32 overflow-y-auto">
-                  {AVATARS.map((avatar) => (
+                <div className="flex flex-wrap gap-2 p-3 bg-white/5 rounded-xl border border-white/10 max-h-48 overflow-y-auto">
+                  {AVATAR_IDS.map((id) => (
                     <button
-                      key={avatar}
-                      onClick={() => setSelectedAvatar(avatar)}
-                      className={`text-2xl p-2 rounded-lg hover:bg-white/10 transition-colors ${selectedAvatar === avatar ? 'bg-white/20 ring-2 ring-purple-500' : ''}`}
+                      key={id}
+                      onClick={() => setSelectedAvatar(id)}
+                      className={`rounded-full transition-all hover:scale-110 ${selectedAvatar === id ? 'ring-2 ring-white scale-110' : 'opacity-60 hover:opacity-100'}`}
                     >
-                      {avatar}
+                      <UserAvatar avatarId={id} size="md" />
                     </button>
                   ))}
                 </div>
@@ -189,7 +210,7 @@ export default function Home() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">⚡</span>
+                    <Zap className={isQuickMode ? "text-amber-400" : "text-white/40"} size={24} />
                     <div>
                       <p className="font-medium">Quick Retro</p>
                       <p className="text-xs text-white/40">5 minutes · 3 columns · Auto-timer</p>

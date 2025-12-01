@@ -68,11 +68,20 @@ export const TEMPLATES: Record<Template, { name: string; columns: string[] }> = 
   },
   'quick': {
     name: 'Quick Retro',
-    columns: ['🌟 Highlight', '⚡ Improve', '🎯 Action']
+    columns: ['Highlight', 'Improve', 'Action']
   }
 }
 
-export const AVATARS = [
-  '🐶', '🐱', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', 
-  '🐸', '🐵', '🐔', '🐧', '🦄', '🐝', '🤖', '👻', '👽', '🤡'
+export const AVATAR_IDS = [
+  'cat', 'dog', 'rabbit', 'bird', 'turtle', 'fish', 
+  'snail', 'bug', 'squirrel', 'rat', 
+  
+  // Nature
+  'paw', 'flower', 'leaf', 'tree', 
+  
+  // Food
+  'apple', 'cherry', 'banana', 'pizza', 'ice-cream',
+  
+  // Fun
+  'ghost', 'bot', 'zap', 'rocket', 'game'
 ]

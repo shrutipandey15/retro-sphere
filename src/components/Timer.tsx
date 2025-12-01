@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { supabase } from '@/lib/supabase'
+import { Clock, AlarmClock, X } from 'lucide-react'
 
 interface Props {
   roomId: string
@@ -77,7 +78,9 @@ export default function Timer({ roomId, timerSeconds, timerStartedAt, isModerato
     
     return (
       <div className="flex items-center gap-2">
-        <span className="text-sm text-white/40">Timer:</span>
+        <span className="text-sm text-white/40 flex items-center gap-1">
+          <Clock size={14} /> Timer:
+        </span>
         {PRESET_TIMES.map((preset) => (
           <button
             key={preset.label}
@@ -93,25 +96,36 @@ export default function Timer({ roomId, timerSeconds, timerStartedAt, isModerato
 
   // Active timer
   return (
-    <div className={`flex items-center gap-3 px-4 py-2 rounded-full border ${
+    <div className={`flex items-center gap-3 px-4 py-2 rounded-full border transition-all ${
       isExpired 
         ? 'bg-red-500/20 border-red-500/50 animate-pulse' 
         : timeLeft <= 30 
           ? 'bg-amber-500/20 border-amber-500/50' 
           : 'bg-white/5 border-white/10'
     }`}>
-      <span className={`text-lg font-mono font-bold ${
+      <div className={`flex items-center gap-2 text-lg font-mono font-bold ${
         isExpired ? 'text-red-400' : timeLeft <= 30 ? 'text-amber-400' : 'text-white'
       }`}>
-        {isExpired ? "⏰ Time's up!" : `⏱️ ${formatTime(timeLeft)}`}
-      </span>
+        {isExpired ? (
+          <>
+            <AlarmClock size={20} className="animate-bounce" />
+            <span>Time&apos;s up!</span>
+          </>
+        ) : (
+          <>
+            <Clock size={20} className={timeLeft <= 30 ? 'animate-pulse' : ''} />
+            <span>{formatTime(timeLeft)}</span>
+          </>
+        )}
+      </div>
       
       {isModerator && (
         <button
           onClick={stopTimer}
-          className="text-xs text-white/40 hover:text-white transition-colors"
+          className="ml-1 p-1 text-white/40 hover:text-white hover:bg-white/10 rounded-full transition-colors"
+          title="Stop Timer"
         >
-          ✕
+          <X size={14} />
         </button>
       )}
     </div>

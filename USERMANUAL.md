@@ -23,8 +23,8 @@ Welcome to Retro Sphere! This guide serves as your complete walkthrough for the 
 
 When you land on Retro Sphere, you have two simple paths:
 
-* **Create Retro Room**: For the team lead, Scrum Master, or whoever is hosting.
-* **Join Room**: For team members who have been given a room code or link.
+* **Create Retro Room** — for the team lead, Scrum Master, or facilitator.
+* **Join Room** — for team members entering via room code or shared link.
 
 ---
 
@@ -32,104 +32,110 @@ When you land on Retro Sphere, you have two simple paths:
 
 1. Click the **"Create Retro Room"** button.
 2. **Your Name:** Enter your display name (e.g., "Sarah").
-3. **Room Name:** Give the retro a clear title (e.g., *"Sprint 42 Review"*).
-4. **Template:** Select the board format that fits your needs:
+3. **Room Name:** Give your retro a clear title (e.g., *"Sprint 42 Review"*).
+4. **Template:** Choose the board structure:
 
-   * **Standard**: Went Well / Didn't Go Well.
-   * **Start/Stop**: Good for process changes.
-   * **4Ls**: Liked, Learned, Lacked, Longed For.
-   * **⚡ Quick Mode**: A preset 5-minute timer with 3 simple columns.
-5. **Avatar:** Pick a fun emoji avatar to represent you on the board.
+   * **Standard** – Went Well / Didn’t Go Well.
+   * **Start/Stop** – Great for process improvement.
+   * **4Ls** – Liked, Learned, Lacked, Longed For.
+   * **⚡ Quick Mode** – 3-column board with a preset 5-minute timer.
+5. **Avatar:** Pick your favorite icon — Cat, Dog, Rocket, Pizza, etc.
+   This becomes your visual identity on cards, votes, and the participant list.
 6. Click **"Create Room →"** to launch the retro.
 
 ---
 
-### 👤 **Joining a Room (For Team)**
+### 👤 **Joining a Room (For Team Members)**
 
-1. Click **"Join Room"**, or simply open the link shared by your Moderator.
-2. **Your Name:** Enter your name.
-3. **Avatar:** Select your emoji character (this will appear on your cards and votes!).
+1. Click **"Join Room"**, or open the room link shared by your Moderator.
+2. **Your Name:** Enter your display name.
+3. **Avatar:** Choose your character icon (shown on your cards and votes).
 4. Click **"Join Room"**.
 
 ---
 
 ## 🎯 2. The Retro Board Walkthrough
 
-The board is your team's workspace. It is divided into three main areas:
+The board is your collaborative workspace. It consists of:
 
-* **Header:** Controls for the Timer, Phase switching, and Envelope Events.
-* **Main Board:** The columns where cards are added, grouped, and voted on.
-* **Bottom/Side Panels:** The Team Mood check and Action Items list.
+* **Header:** Timer controls, phase switching, event triggers.
+* **Main Board:** Columns where cards are added, grouped, and voted on.
+* **Side/Bottom Panels:** Team Mood check and Action Items list.
 
 ---
 
-### 🧊 A. **The Icebreaker (Mood Check)**
+### 🧊 A. **The Icebreaker (Team Mood Check)**
 
-**What is it?**
-A quick, anonymous pulse check to see how the team is feeling before diving in.
+A quick, anonymous pulse check to see how the team feels.
 
 **How to use:**
 
-1. Locate the **"Team Mood"** bar at the top of the board.
+1. Locate the **"Team Mood"** bar at the top.
 2. Click **"Pick your mood"**.
-3. Select the emoji (😄, 😐, 😡, etc.) that best matches your sprint experience.
+3. Select the emoji that reflects your sprint (😄 🙂 😐 😔 😡).
 
 **💡 Moderator Tip:**
-Click **"👁️‍🗨️ Show results"** once everyone has voted to reveal the aggregate team vibe without exposing individuals.
+After everyone votes, click **"👁️ Show results"** to reveal the aggregate (individual moods remain anonymous).
 
 ---
 
 ### ✍️ B. **Phase 1: Writing (Brainstorming)**
 
-**Goal:** Get ideas down quickly without groupthink.
+**Purpose:** Capture ideas privately and avoid groupthink.
 
 **How it works:**
 
-* The Moderator sets the phase to **"✍️ Writing"**.
-* **Add a Card:** Type your feedback in the text box under any column and hit Enter or click **+ Add Card**.
-* **Privacy:** Your cards are blurred to others during this phase. Only you can read your own text.
-* **Anonymous Mode:** Toggle the button at the bottom to **"🎭 Anonymous"** if you wish to share feedback without your name attached.
+* Moderator sets the phase to **"✍️ Writing"**.
+* **Add a Card:** Enter text under any column and hit Enter or **+ Add Card**.
+* **Privacy:** Your cards are blurred for others until the next phase.
+* **Anonymous Mode:** Toggle **"👻 Anonymous"** to hide your name on submitted cards.
 
 ---
 
 ### 🗳️ C. **Phase 2: Voting & Grouping**
 
-**Goal:** Organize thoughts and identify the most important topics.
+**Purpose:** Identify priorities and remove duplicates.
 
 **How it works:**
 
-* The Moderator switches the phase to **"🗳️ Voting"**.
-* **Reveal:** All cards are revealed to everyone.
-* **Group Duplicates:** Drag and drop one card onto another to merge them into a stack (e.g., combining 3 "Slow API" cards).
-* **Vote:** Click the thumbs-up (👍) button on any cards you want to discuss.
+* Moderator switches the phase to **"🗳️ Voting"**.
+* All cards are revealed.
+* **Group Duplicates:** Drag-and-drop a card onto another to stack them.
+  *Works beautifully on Mobile too!*
+* **Vote:** Tap the 👍 icon on cards you want discussed.
+
+Votes are anonymous and unlimited unless the moderator sets custom limits.
 
 ---
 
 ### 💬 D. **Phase 3: Discussion**
 
-**Goal:** Discuss the highest-priority items and decide on actions.
+**Purpose:** Dive into the most important topics.
 
 **How it works:**
 
-* The Moderator switches the phase to **"💬 Discussion"**.
-* **Sorting:** The board automatically sorts cards by votes, bringing the most important issues to the top.
+* Moderator switches the phase to **"💬 Discussion"**.
+* Board automatically sorts cards by vote count.
 * **Action Items:**
 
-  * Open the **"Action Items"** panel (bottom right).
-  * Type the task (e.g., *"Fix login bug"*).
-  * Assign it to a team member (optional).
-  * Click **"Add"**.
+  1. Open the **Action Items** panel (bottom-right).
+  2. Type a task (e.g., *"Improve API retry logic"*).
+  3. Optionally assign it to a team member.
+  4. Click **Add**.
 
 ---
 
-### 🎁 E. **Using "Envelopes" (The Fun Part)**
+### 🎁 E. **Using “Envelopes” (Fun Random Events)**
 
-At any time, the Moderator can click the **"🎁 Event"** button to trigger a random modifier:
+The Moderator can click the **"🎁 Event"** button at any time to trigger a random twist:
 
-* 👑 **Swap Host:** Randomly assigns a new Moderator.
-* ❓ **Mystery Question:** Replaces discussion with a fun icebreaker prompt.
-* ⏰ **Bonus Time:** Instantly adds 2 minutes to the active timer.
-* 🤐 **Emoji Only:** Challenges the team to communicate using only emojis for a minute.
+* 🌶️ **The Hot Seat** — Picks one random participant and asks them a fun icebreaker question.
+* 👑 **Swap Host** — Randomly assigns a new Moderator.
+* ❓ **Mystery Question** — Introduces an unexpected reflection/prompt for the team.
+* ⏰ **Bonus Time** — Adds 2 minutes to the active timer.
+* 🤐 **Emoji Only** — Forces the team to communicate only using emojis for 1 minute.
+
+These features add playfulness and spontaneity to retros.
 
 ---
 
@@ -137,29 +143,44 @@ At any time, the Moderator can click the **"🎁 Event"** button to trigger a ra
 
 ### **Ending the Retro**
 
-* The Moderator switches the phase to **"✅ Ended"**.
-* **Celebration:** Enjoy the confetti rain! 🎉
-* **Summary:** Review the dashboard showing:
+* Moderator sets the phase to **"✅ Ended"**.
+* Confetti rains down 🎉.
+* A summary dashboard appears with:
 
-  * Top voted cards ("Winners" of the retro).
-  * Stats (Total cards, participants, mood).
-  * A consolidated list of Action Items.
+  * Top voted cards.
+  * Participation & mood stats.
+  * All Action Items in one clean list.
 
 ---
 
 ### **Exporting Results**
 
-* On the Summary screen, click the **"📥 Export Summary"** button.
-* This will download a **.md (Markdown)** file.
-* **Share:** Copy-paste the content directly into Notion, Slack, Jira, or Confluence for a permanent record.
+On the Summary screen, choose your preferred format:
+
+* **📝 Export Markdown** — best for Notion, Jira, Confluence, or Slack.
+* **📄 Export PDF** — a clean, professionally formatted report for managers or email sharing.
+
+Exports include:
+
+* Room name
+* Participants
+* Board template
+* Mood results
+* All cards + votes
+* Group stacks
+* Action Items
 
 ---
 
 ## 💡 Quick Tips
 
-* ⏰ **Timer:** The Moderator can set a timer (2m, 5m, 10m) from the header. When it hits zero, it flashes red!
-* 🧩 **Ungrouping:** If you accidentally merged cards, click the **"Expand"** button on the stack and then the small **"Unmerge" (⏏)** icon.
-* 🔗 **Copy Link:** Need to invite someone late? Click the **"Copy Link"** button in the top right corner.
+* ⏰ **Timer:** Set 2m / 5m / 10m from the header — turns red at 0.
+* 🧩 **Ungrouping Cards:**
+  Click **Expand** on a stack → **Unmerge (⏏)** to separate.
+* 🔗 **Invite Late Participants:**
+  Use **Copy Link** in the top-right corner.
+* 📱 **Mobile-Friendly:**
+  Drag-and-drop grouping and voting work smoothly on touch screens.
 
 ---
 
@@ -168,35 +189,27 @@ At any time, the Moderator can click the **"🎁 Event"** button to trigger a ra
 ### **General**
 
 **Q: Do I need an account to use Retro Sphere?**
-A: No! You can create or join a room instantly without signing up. Just enter your name, pick an avatar, and go.
+A: No! Rooms can be created or joined instantly. We use anonymous authentication for security.
 
 **Q: Is Retro Sphere free?**
-A: Yes, it is completely free to use.
+A: Yes — completely free.
 
-**Q: Can I use Retro Sphere on mobile?**
-A: Yes, the website is fully responsive and optimized for mobile devices and tablets.
+**Q: Does it work on mobile?**
+A: Absolutely. All interactions (writing, voting, dragging, grouping) are mobile-optimized.
 
 ---
 
 ### **Features**
 
 **Q: Can I delete a card?**
-A: Yes, but only your own cards, and only during the **"Writing"** phase. Once voting starts, cards are locked to prevent accidental deletion.
+A: Yes — but only your own, and only during **Writing** phase.
+After Voting starts, cards are locked to protect discussion data.
 
-**Q: Is my feedback truly anonymous?**
-A: Yes. When you toggle **"Anonymous"** mode, your User ID is completely disassociated from the card in the public view. Even the database doesn't link it publicly.
+**Q: Is feedback truly anonymous?**
+A: Yes. When you enable **"👻 Anonymous"** mode, your User ID is unlinked from cards in both the UI and export.
 
-**Q: What happens if I close the tab?**
-
-* **Participants:** You can rejoin using the same link. Your name might reset if you cleared browser data, but the room data persists.
-* **Moderators:** The room stays active for others.
-  *(Pro tip: Don't clear your browser storage mid-retro to maintain your admin status!)*
-
----
-
-### **Troubleshooting**
-
-**Q: My team can't see the cards I'm writing.**
-A: This is a feature, not a bug! During the **"Writing"** phase, cards are intentionally blurred to prevent groupthink. The Moderator must switch the phase to **"Voting"** to reveal them.
+**Q: What if I close the tab?**
+*Participants:* You can rejoin anytime using the link.
+*Moderators:* Your room stays active for others, but clearing browser storage will remove your admin status.
 
 ---

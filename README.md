@@ -1,6 +1,3 @@
-
----
-
 # Retro Sphere
 
 *"Sprint retrospectives that actually feel like a team game."*
@@ -12,11 +9,11 @@ Retro Sphere is a real-time, interactive retrospective tool designed to make agi
 ## ✨ Key Features
 
 * ⚡ **Real-Time Sync:** Built on Supabase for instant updates across all clients.
-* ✉️ **Envelope Events:** Random modifiers (Swap Host, Mystery Question) that gamify the meeting.
-* 🎭 **Avatars & Moods:** Personalize your presence with emoji avatars and mood tracking.
-* 🗳️ **Voting & Grouping:** Upvote cards and drag-and-drop to group similar topics.
+* ✉️ **Envelope Events:** Random modifiers (Swap Host, Hot Seat, Mystery Question) that gamify the meeting.
+* 🎨 **Pro Avatars:** Clean, vector-based avatars (Animals, Nature, Food) for quick identification.
+* 🗳️ **Voting & Grouping:** Upvote cards and drag-and-drop to group similar topics (Mobile supported!).
 * ⏱️ **Built-in Timer:** Moderator-controlled timer to keep the meeting on track.
-* 📥 **Markdown Export:** Download a summary of the retro for your documentation.
+* 📥 **Export:** Download summaries in **Markdown** or **PDF** for your documentation.
 
 ---
 
@@ -26,10 +23,12 @@ Retro Sphere is a real-time, interactive retrospective tool designed to make agi
 | --------- | -------------------------------- |
 | Framework | Next.js 15+ (App Router)         |
 | Language  | TypeScript                       |
-| Styling   | Tailwind CSS                     |
+| Styling   | Tailwind CSS v4                  |
 | State     | Zustand                          |
 | Backend   | Supabase (PostgreSQL + Realtime) |
-| Assets    | Native Emojis + Lucide Icons     |
+| Icons     | Lucide React                     |
+| Drag&Drop | @hello-pangea/dnd                |
+| PDF       | jspdf                            |
 
 ---
 
@@ -37,14 +36,10 @@ Retro Sphere is a real-time, interactive retrospective tool designed to make agi
 
 Follow these steps to run the project locally.
 
----
-
 ### **Prerequisites**
 
 * Node.js **18+**
 * A **Supabase project** (Free tier works great)
-
----
 
 ### **1. Clone & Install**
 

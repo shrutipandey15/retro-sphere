@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { Participant } from '@/types'
+import { Smile, Eye, EyeOff } from 'lucide-react'
 
 interface Props {
   roomId: string
@@ -51,10 +52,11 @@ export default function MoodSelector({ roomId, oderId, participants, currentMood
 
   return (
     <div className="mb-6">
-      {/* Compact mood bar */}
       <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/10 rounded-2xl">
         <div className="flex items-center gap-3">
-          <span className="text-lg">🎭</span>
+          <div className="p-2 bg-purple-500/20 rounded-lg">
+            <Smile className="text-purple-400" size={20} />
+          </div>
           <div>
             <p className="text-sm font-medium">Team Mood</p>
             <p className="text-xs text-white/40">
@@ -65,13 +67,12 @@ export default function MoodSelector({ roomId, oderId, participants, currentMood
         </div>
 
         <div className="flex items-center gap-3">
-          {/* Show current user's mood or prompt */}
           {currentMood ? (
             <button
               onClick={() => setIsExpanded(!isExpanded)}
               className="flex items-center gap-2 px-3 py-1.5 bg-white/5 rounded-full hover:bg-white/10 transition-colors"
             >
-              <span className="text-xl">{currentMood}</span>
+              <span className="text-xl leading-none">{currentMood}</span>
               <span className="text-xs text-white/40">Your mood</span>
             </button>
           ) : (
@@ -83,25 +84,31 @@ export default function MoodSelector({ roomId, oderId, participants, currentMood
             </button>
           )}
 
-          {/* Moderator: toggle results */}
           {isModerator && (
             <button
               onClick={toggleResults}
-              className={`px-3 py-1.5 text-xs rounded-full transition-colors ${
+              className={`flex items-center gap-2 px-3 py-1.5 text-xs rounded-full transition-colors ${
                 showResults
                   ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                   : 'bg-white/5 text-white/60 border border-white/10'
               }`}
             >
-              {showResults ? '👁️ Results visible' : '👁️‍🗨️ Show results'}
+              {showResults ? (
+                <>
+                  <Eye size={14} /> Results visible
+                </>
+              ) : (
+                <>
+                  <EyeOff size={14} /> Show results
+                </>
+              )}
             </button>
           )}
         </div>
       </div>
 
-      {/* Expanded mood picker */}
       {isExpanded && (
-        <div className="mt-3 p-4 bg-white/[0.02] border border-white/10 rounded-2xl">
+        <div className="mt-3 p-4 bg-white/[0.02] border border-white/10 rounded-2xl animate-slide-down">
           <p className="text-sm text-white/60 mb-3">How are you feeling about this sprint?</p>
           <div className="flex flex-wrap gap-2">
             {MOODS.map((mood) => (
@@ -125,32 +132,30 @@ export default function MoodSelector({ roomId, oderId, participants, currentMood
         </div>
       )}
 
-      {/* Results (when visible) */}
       {showResults && moodCounts.length > 0 && (
-        <div className="mt-3 p-4 bg-white/[0.02] border border-white/10 rounded-2xl">
+        <div className="mt-3 p-4 bg-white/[0.02] border border-white/10 rounded-2xl animate-slide-down">
           <p className="text-sm text-white/60 mb-3">Team mood breakdown</p>
           <div className="space-y-2">
             {moodCounts.map((mood) => (
               <div key={mood.emoji} className="flex items-center gap-3">
-                <span className="text-xl w-8">{mood.emoji}</span>
-                <div className="flex-1 h-6 bg-white/5 rounded-full overflow-hidden">
+                <span className="text-xl w-8 text-center">{mood.emoji}</span>
+                <div className="flex-1 h-6 bg-white/5 rounded-full overflow-hidden relative">
                   <div
                     className={`h-full bg-gradient-to-r ${mood.color} rounded-full transition-all duration-500`}
                     style={{ width: `${(mood.count / participants.length) * 100}%` }}
                   />
                 </div>
-                <span className="text-sm text-white/60 w-8">{mood.count}</span>
+                <span className="text-sm text-white/60 w-8 text-right font-mono">{mood.count}</span>
               </div>
             ))}
           </div>
 
-          {/* Participant moods */}
           <div className="mt-4 pt-4 border-t border-white/10">
             <div className="flex flex-wrap gap-2">
               {participants.filter(p => p.mood).map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center gap-1.5 px-2 py-1 bg-white/5 rounded-full"
+                  className="flex items-center gap-1.5 px-2 py-1 bg-white/5 rounded-full border border-white/5"
                   title={p.display_name}
                 >
                   <span className="text-sm">{p.mood}</span>
